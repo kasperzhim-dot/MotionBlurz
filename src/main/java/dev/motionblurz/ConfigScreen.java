@@ -1,8 +1,8 @@
 package dev.motionblurz;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
@@ -28,6 +28,10 @@ public class ConfigScreen extends Screen {
 	protected void init() {
 		Config c = Config.get();
 		int left = this.width / 2 - 155;
+
+		// a widget, because the screen drawing method differs between 26.3 and 26.4
+		int titleWidth = this.font.width(this.title);
+		addRenderableWidget(new StringWidget((this.width - titleWidth) / 2, 9, titleWidth, 9, this.title, this.font));
 
 		// preset row
 		int i = 0;
@@ -102,12 +106,6 @@ public class ConfigScreen extends Screen {
 
 	private static Component onOff(boolean on) {
 		return on ? CommonComponents.OPTION_ON : CommonComponents.OPTION_OFF;
-	}
-
-	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-		super.extractRenderState(graphics, mouseX, mouseY, delta);
-		graphics.centeredText(this.font, this.title, this.width / 2, 9, 0xFFFFFFFF);
 	}
 
 	@Override
