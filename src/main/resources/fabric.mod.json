@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "motionblurz",
+	"version": "${version}",
+	"name": "MotionBlurz",
+	"description": "Smooth, very configurable motion blur. Your hand and HUD stay sharp.",
+	"authors": ["MotionBlurz"],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["dev.motionblurz.MotionBlurz"],
+		"modmenu": ["dev.motionblurz.ModMenuIntegration"]
+	},
+	"mixins": ["motionblurz.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.19.0",
+		"minecraft": "${minecraft}",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"suggests": { "modmenu": "*" }
+}

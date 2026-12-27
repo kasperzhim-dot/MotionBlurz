@@ -1,0 +1,38 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+def target = new Properties()
+file("versions/${project.mc}.properties").withInputStream { target.load(it) }
+
+version = "${project.mod_version}+${project.mc}"
+group = 'dev.motionblurz'
+base.archivesName = 'motionblurz'
+
+repositories {
+	maven { name = 'TerraformersMC'; url = 'https://maven.terraformersmc.com/releases/' }
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${target.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${target.fabric_api_version}"
+	// only needed to compile; the game runs without Mod Menu too
+	compileOnly("com.terraformersmc:modmenu:${target.modmenu_version}") { transitive = false }
+}
+
+processResources {
+	def props = [version: project.version, minecraft: target.minecraft_range]
+	inputs.properties props
+	filesMatching('fabric.mod.json') { expand props }
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = 25
+	options.encoding = 'UTF-8'
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
